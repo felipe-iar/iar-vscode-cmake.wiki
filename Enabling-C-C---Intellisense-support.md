@@ -1,8 +1,11 @@
 # Enabling C/C++ Intellisense in VSCode for the IAR Compiler
 
+It might be interesting to enable C/C++ Intellisense support in Visual Studio Code for the IAR Compiler.
+
 ## Pre-requisites
 - [C/C++ extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
 
+## Procedure
 In order to get accurate intellisense results, we need 2 header files: the first header is for its internal macros, in `<proj-dir>/.vscode/iccarm_predefined_macros.h` and the second header is for its internal keywords, in `<proj-dir>/.vscode/syntax_icc.h`.
 
 - For generating `<proj-dir>/.vscode/iccarm_predefined_macros.h`, execute the following command in a terminal:
@@ -47,7 +50,7 @@ Open the file `<ewarm-dir>/config/syntax_icc.cfg`, copy its contents to `<proj-d
 #define __weak
 ```
 - Enabling VSCode syntax awareness
-Enabling VSCode intellisense awareness for the IAR C/C++ Compiler is performed by creating a file `<proj-dir>/.vscode/c_cpp_properties.json` in the project's folder, containing the following configuration:
+Enabling VSCode Intellisense awareness for the IAR C/C++ Compiler is performed by creating a file `<proj-dir>/.vscode/c_cpp_properties.json` in the project's folder, containing the following configuration:
 
 ```json
 {
@@ -65,5 +68,14 @@ Enabling VSCode intellisense awareness for the IAR C/C++ Compiler is performed b
   ],
   "version": 4
 }
+```
+### Updating `<proj-dir>/.vscode/settings.json`
+Append the following options to the VSCode's working folder settings:
+```json
+  "cmake.enabledOutputParsers": [
+    "cmake",
+    "iar"
+  ],
+  "C_Cpp.errorSquiggles": "Disabled"
 ```
 
